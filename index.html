@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowUp — Персональный подбор уходовой косметики</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo">Glow<span>Up</span></a>
+            <nav class="nav">
+                <a href="#about" class="nav__link">О сервисе</a>
+                <a href="#steps" class="nav__link">Этапы ухода</a>
+                <a href="#quiz" class="nav__link">Подобрать уход</a>
+                <a href="#catalog" class="nav__link">База средств</a>
+            </nav>
+            <button id="openSavedBtn" class="btn btn--outline">Мой набор (<span id="savedCount">0</span>)</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero__overlay"></div>
+        <div class="container hero__content">
+            <span class="badge">Индивидуальный подход для каждого</span>
+            <h1 class="hero__title">Умный подбор базового ухода за кожей</h1>
+            <p class="hero__subtitle">Ответьте на 4 простых вопроса о типе кожи, задачах и комфортном бюджете — алгоритм составит сбалансированную систему ухода без лишних трат.</p>
+            <div class="hero__actions">
+                <a href="#quiz" class="btn btn--primary">Начать подбор</a>
+                <a href="#steps" class="btn btn--glass">Как это работает?</a>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="section section--light">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Почему GlowUp подходит всем</h2>
+                <p class="section__desc">Уход за кожей — это гигиена и здоровье, не зависящие от пола, возраста и размера кошелька.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card__num">01</div>
+                    <h3>Универсальность</h3>
+                    <p>Подбор нейтральных, рабочих формул, которые подходят как женщинам, так и мужчинам или подросткам.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__num">02</div>
+                    <h3>Контроль бюджета</h3>
+                    <p>Алгоритм учитывает ваши финансовые рамки: от доступной аптечной косметики до премиального сегмента.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card__num">03</div>
+                    <h3>Ничего лишнего</h3>
+                    <p>Только 4 научно обоснованных этапа: очищение, тонизирование, увлажнение и защита от солнца.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="quiz" class="section section--tinted">
+        <div class="quiz-bg"></div>
+        <div class="container relative">
+            <div class="section__header">
+                <h2 class="section__title">Персональный конструктор ухода</h2>
+                <p class="section__desc">Укажите ваши параметры, чтобы получить готовую схему</p>
+            </div>
+
+            <form id="skincareForm" class="quiz-box">
+                <div class="quiz-group">
+                    <label class="quiz-label">1. Определите ваш тип кожи:</label>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="dry" required>
+                            <span class="option-content">
+                                <strong>Сухая</strong>
+                                <small>Ощущение стянутости, шелушения, поры почти незаметны</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="oily">
+                            <span class="option-content">
+                                <strong>Жирная</strong>
+                                <small>Блеск по всему лицу, расширенные поры, склонность к воспалениям</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="combo">
+                            <span class="option-content">
+                                <strong>Комбинированная</strong>
+                                <small>Жирный блеск в Т-зоне (лоб, нос), нормальная или сухая кожа на щеках</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="skinType" value="normal">
+                            <span class="option-content">
+                                <strong>Нормальная</strong>
+                                <small>Ровный тон, умеренный блеск, редкие высыпания</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <label class="quiz-label">2. Главная задача ухода сейчас:</label>
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="goal" value="hydration" required>
+                            <span class="option-content">
+                                <strong>Глубокое увлажнение</strong>
+                                <small>Восстановление барьера и устранение сухости</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="goal" value="acne">
+                            <span class="option-content">
+                                <strong>Чистые поры и баланс</strong>
+                                <small>Борьба с черными точками и высыпаниями</small>
+                            </span>
+                        </label>
+                        <label class="option-card">
+                            <input type="radio" name="goal" value="sensitive">
+                            <span class="option-content">
+                                <strong>Успокоение и защита</strong>
+                                <small>Снятие покраснений, базовый бережный уход</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <label class="quiz-label">3. Ваши предпочтения по составу:</label>
+                    <div class="checkbox-row">
+                        <label class="chip">
+                            <input type="checkbox" name="pref" value="fragranceFree">
+                            <span>Без отдушек (гипоаллергенно)</span>
+                        </label>
+                        <label class="chip">
+                            <input type="checkbox" name="pref" value="crueltyFree">
+                            <span>Не тестируется на животных</span>
+                        </label>
+                        <label class="chip">
+                            <input type="checkbox" name="pref" value="lightTexture">
+                            <span>Легкие гелевые текстуры</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="quiz-group">
+                    <label class="quiz-label" for="budgetRange">
+                        4. Максимальный бюджет на весь набор (4 средства): 
+                        <strong id="budgetValue" class="accent-text">3 500 ₽</strong>
+                    </label>
+                    <input type="range" id="budgetRange" min="1500" max="10000" step="500" value="3500" class="range-slider">
+                    <div class="range-labels">
+                        <span>1 500 ₽ (Эконом)</span>
+                        <span>5 000 ₽ (Оптимально)</span>
+                        <span>10 000 ₽ (Премиум)</span>
+                    </div>
+                </div>
+
+                <div class="quiz-submit">
+                    <button type="submit" class="btn btn--primary btn--large">Сформировать персональный уход</button>
+                </div>
+            </form>
+
+            <div id="resultsSection" class="results-container hidden">
+                <div class="results-header">
+                    <div>
+                        <h3>Ваша персональная система ухода</h3>
+                        <p id="resultsSummary" class="results-meta"></p>
+                    </div>
+                    <div class="total-price-box">
+                        <span>Итоговая стоимость набора:</span>
+                        <strong id="totalPrice">0 ₽</strong>
+                    </div>
+                </div>
+                
+                <div id="recommendedGrid" class="products-grid"></div>
+
+                <div class="results-actions">
+                    <button id="saveRoutineBtn" class="btn btn--primary">Сохранить весь набор</button>
+                    <button id="resetQuizBtn" class="btn btn--outline">Сбросить параметры</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="steps" class="section section--light">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Система 4 базовых этапов</h2>
+                <p class="section__desc">Рекомендации дерматологов, заложенные в основу алгоритма GlowUp</p>
+            </div>
+            <div class="steps-list">
+                <div class="step-item">
+                    <span class="step-badge">Этап 1</span>
+                    <h4>Очищение</h4>
+                    <p>Мягкий гель или пенка удаляют себум и пыль, не разрушая защитный липидный барьер кожи.</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-badge">Этап 2</span>
+                    <h4>Тонизирование</h4>
+                    <p>Восстанавливает pH-баланс после умывания водопроводной водой и подготавливает кожу к крему.</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-badge">Этап 3</span>
+                    <h4>Увлажнение</h4>
+                    <p>Крем или флюид удерживает влагу внутри клеток и решает конкретную задачу (матирование или питание).</p>
+                </div>
+                <div class="step-item">
+                    <span class="step-badge">Этап 4</span>
+                    <h4>SPF-защита</h4>
+                    <p>Солнцезащитный крем оберегает кожу от фотостарения, пигментации и негативного влияния УФ-лучей.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="catalog" class="section section--beige">
+        <div class="container">
+            <div class="section__header">
+                <h2 class="section__title">Каталог средств в базе сервиса</h2>
+                <p class="section__desc">Вы можете изучить все доступные позиции или отфильтровать их по категориям</p>
+            </div>
+            <div class="catalog-filters">
+                <button class="filter-btn active" data-category="all">Все этапы</button>
+                <button class="filter-btn" data-category="cleanser">Очищение</button>
+                <button class="filter-btn" data-category="toner">Тонизирование</button>
+                <button class="filter-btn" data-category="cream">Увлажнение</button>
+                <button class="filter-btn" data-category="spf">SPF-защита</button>
+            </div>
+            <div id="catalogGrid" class="products-grid"></div>
+        </div>
+    </section>
+
+    <div id="savedModal" class="modal hidden">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Ваш сохраненный набор ухода</h3>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+            <div id="savedItemsList" class="modal__body">
+                <p>Вы пока не сохранили ни одного средства.</p>
+            </div>
+            <div class="modal__footer">
+                <div>Общая сумма: <strong id="modalTotalPrice">0 ₽</strong></div>
+                <button id="clearSavedBtn" class="btn btn--outline btn-small">Очистить список</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div>
+                <a href="#" class="logo logo--light">Glow<span>Up</span></a>
+                <p class="footer__text">Индивидуальный проект (10 класс). Сервис носит информационный характер и не заменяет консультацию врача-дерматолога.</p>
+            </div>
+            <div class="footer__copy">&copy; 2026 GlowUp Skincare Assistant</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
